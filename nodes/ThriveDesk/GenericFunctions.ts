@@ -46,7 +46,7 @@ async function getBaseUrl(this: ThriveDeskContext): Promise<string> {
 
 /**
  * Authenticated request against the ThriveDesk partner API. Used by loadOptions,
- * listSearch and the trigger node (the declarative action node uses `routing`).
+ * listSearch, the action node's execute() and the trigger node.
  */
 export async function thriveDeskApiRequest(
 	this: ThriveDeskContext,

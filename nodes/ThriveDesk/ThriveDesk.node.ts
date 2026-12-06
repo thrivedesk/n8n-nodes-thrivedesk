@@ -1,8 +1,15 @@
-import { NodeConnectionTypes } from 'n8n-workflow';
-import type { INodeType, INodeTypeDescription } from 'n8n-workflow';
+import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
+import type {
+	IDataObject,
+	IExecuteFunctions,
+	INodeExecutionData,
+	INodeType,
+	INodeTypeDescription,
+} from 'n8n-workflow';
 
-import { apiUrl } from '../../environment';
 import { loadOptions, listSearch } from './methods';
+import { conversationHandlers } from './execute/conversation';
+import { contactHandlers } from './execute/contact';
 import {
 	conversationFields,
 	conversationOperations,
@@ -26,13 +33,6 @@ export class ThriveDesk implements INodeType {
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
 		credentials: [{ name: 'thriveDeskOAuth2Api', required: true }],
-		requestDefaults: {
-			baseURL: `={{$credentials.baseUrl || "${apiUrl}"}}`,
-			headers: {
-				Accept: 'application/json',
-				'Content-Type': 'application/json',
-			},
-		},
 		properties: [
 			{
 				displayName: 'Resource',
@@ -56,4 +56,47 @@ export class ThriveDesk implements INodeType {
 		loadOptions,
 		listSearch,
 	};
+
+	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
+		const items = this.getInputData();
+		const returnData: INodeExecutionData[] = [];
+
+		for (let i = 0; i < items.length; i++) {
+			try {
+				const resource = this.getNodeParameter('resource', i) as string;
+				const operation = this.getNodeParameter('operation', i) as string;
+				const handlers = resource === 'contact' ? contactHandlers : conversationHandlers;
+				const handler = handlers[operation];
+				if (!handler) {
+					throw new NodeOperationError(
+						this.getNode(),
+						`The operation "${operation}" is not supported for ${resource}`,
+						{ itemIndex: i },
+					);
+				}
+
+				const rows = await handler.call(this, i);
+				returnData.push(
+					...this.helpers.constructExecutionMetaData(this.helpers.returnJsonArray(rows), {
+						itemData: { item: i },
+					}),
+				);
+			} catch (error) {
+				if (this.continueOnFail()) {
+					returnData.push({
+						json: { error: (error as Error).message } as IDataObject,
+						pairedItem: { item: i },
+					});
+					continue;
+				}
+				const description = (error as { description?: string | null }).description;
+				throw new NodeOperationError(this.getNode(), error as Error, {
+					itemIndex: i,
+					...(description ? { description } : {}),
+				});
+			}
+		}
+
+		return [returnData];
+	}
 }

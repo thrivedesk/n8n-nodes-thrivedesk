@@ -90,7 +90,7 @@ export class ThriveDeskOAuth2Api implements ICredentialType {
 		},
 		{
 			// Hidden so the credential modal shows nothing but the Connect button.
-			// Still consumed by the node requestDefaults and the credential test below.
+			// Still consumed by the node's base-URL lookup and the credential test below.
 			// For staging, point at a staging host via a credential overwrite.
 			displayName: 'Base URL',
 			name: 'baseUrl',
