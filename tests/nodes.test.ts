@@ -315,7 +315,7 @@ describe('ThriveDesk API contract', () => {
 					returnAll: false,
 					limit: 2,
 					simplify: true,
-					sort: 'oldest',
+					options: { sort: 'oldest' },
 					filters: { status: 'Active' },
 				},
 				calls,
@@ -344,6 +344,29 @@ describe('ThriveDesk API contract', () => {
 			qs: { sort: 'oldest', 'per-page': 2 },
 		});
 		expect(out[0].map((r) => r.json)).toEqual([{ id: 1 }, { id: 2 }]);
+	});
+
+	it('sorts newest first when no options are set', async () => {
+		const calls: Call[] = [];
+		await run(
+			execCtx(
+				{
+					resource: 'conversation',
+					operation: 'getAll',
+					returnAll: false,
+					limit: 2,
+					simplify: true,
+					filters: {},
+				},
+				calls,
+				{
+					respond: () => ({
+						data: { conversations: { current_page: 1, last_page: 1, data: [] } },
+					}),
+				},
+			),
+		);
+		expect(calls[0]).toMatchObject({ qs: { sort: 'newest', 'per-page': 2 } });
 	});
 
 	it('gets a conversation flattened, and simplified', async () => {

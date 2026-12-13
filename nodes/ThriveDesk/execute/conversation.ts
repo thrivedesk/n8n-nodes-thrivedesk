@@ -110,7 +110,8 @@ const getAll: Handler = async function (i) {
 	const returnAll = this.getNodeParameter('returnAll', i, false) as boolean;
 	const simplify = this.getNodeParameter('simplify', i, true) as boolean;
 	const filters = this.getNodeParameter('filters', i, {}) as IDataObject;
-	const sort = this.getNodeParameter('sort', i, 'newest') as string;
+	const options = this.getNodeParameter('options', i, {}) as IDataObject;
+	const sort = (options.sort as string | undefined) ?? 'newest';
 	const body: IDataObject = { q: buildSearchQuery(filters) };
 
 	const rows: IDataObject[] = [];
