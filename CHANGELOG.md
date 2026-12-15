@@ -2,9 +2,16 @@
 
 All notable changes to this project will be documented in this file. Dates are displayed in UTC.
 
+#### [1.0.5](https://github.com/thrivedesk/n8n-nodes-thrivedesk/compare/1.0.4...1.0.5)
+
+- Sync for 1.0.5 [`2b6487f`](https://github.com/thrivedesk/n8n-nodes-thrivedesk/commit/2b6487f90a3bb7005a856003b330a469bb41f590)
+
 #### [1.0.4](https://github.com/thrivedesk/n8n-nodes-thrivedesk/compare/1.0.3...1.0.4)
 
+> 13 December 2026
+
 - Sync for 1.0.4 [`be25e64`](https://github.com/thrivedesk/n8n-nodes-thrivedesk/commit/be25e64f23bbb5c59354e1051a106064ac28745b)
+- Release 1.0.4 [`0e99aa7`](https://github.com/thrivedesk/n8n-nodes-thrivedesk/commit/0e99aa72e89fadf28671ea1feee90364fdb7274b)
 
 #### [1.0.3](https://github.com/thrivedesk/n8n-nodes-thrivedesk/compare/1.0.2...1.0.3)
 
