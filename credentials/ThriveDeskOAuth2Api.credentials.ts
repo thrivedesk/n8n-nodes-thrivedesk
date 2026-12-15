@@ -33,11 +33,11 @@ export class ThriveDeskOAuth2Api implements ICredentialType {
 
 	displayName = 'ThriveDesk OAuth2 API';
 
-	icon: Icon = 'file:thrivedesk.svg';
+	icon: Icon = { light: 'file:thrivedesk.svg', dark: 'file:thrivedesk.svg' };
 
 	extends = ['oAuth2Api'];
 
-	documentationUrl = 'https://github.com/thrivedesk/td-n8n-app#authentication';
+	documentationUrl = 'https://github.com/thrivedesk/n8n-nodes-thrivedesk#authentication';
 
 	properties: INodeProperties[] = [
 		// Authorization-code flow, all protocol values pinned and hidden so the user

@@ -1,5 +1,4 @@
-import type { IDataObject, IExecuteFunctions } from 'n8n-workflow';
-import type { NodeApiError } from 'n8n-workflow';
+import type { IDataObject, IExecuteFunctions, NodeApiError } from 'n8n-workflow';
 
 import { thriveDeskApiRequest } from '../GenericFunctions';
 import { buildSearchQuery, toEmailList } from '../descriptions/ConversationDescription';

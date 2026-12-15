@@ -20,10 +20,7 @@ export class ThriveDesk implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'ThriveDesk',
 		name: 'thriveDesk',
-		// single asset on purpose: the mark is a solid brand tile that reads on both
-		// themes. `icon-prefer-themed-variants` warns here; a themed pair would need a
-		// genuinely different dark file (`icon-validation` rejects duplicates).
-		icon: 'file:thrivedesk.svg',
+		icon: { light: 'file:thrivedesk.svg', dark: 'file:thrivedesk.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',

@@ -6,12 +6,12 @@
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://github.com/thrivedesk/td-n8n-app#authentication"
+				"url": "https://github.com/thrivedesk/n8n-nodes-thrivedesk#authentication"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://github.com/thrivedesk/td-n8n-app#thrivedesk-trigger-node"
+				"url": "https://github.com/thrivedesk/n8n-nodes-thrivedesk#thrivedesk-trigger-node"
 			}
 		]
 	}

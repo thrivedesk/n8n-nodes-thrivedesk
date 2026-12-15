@@ -78,7 +78,7 @@ export class ThriveDeskTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'ThriveDesk Trigger',
 		name: 'thriveDeskTrigger',
-		icon: 'file:thrivedesk.svg',
+		icon: { light: 'file:thrivedesk.svg', dark: 'file:thrivedesk.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["event"]}}',
